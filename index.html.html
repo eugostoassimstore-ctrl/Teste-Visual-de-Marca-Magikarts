@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Descubra o Estilo Visual da Sua Marca</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #673261 0%, #AF88AD 50%, #E9DDEB 100%);
+      color: #2d2d2d;
+      min-height: 100%;
+      width: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .app-container {
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 600px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 60px 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .decorative-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, #C0A77A 0%, #DCC193 100%);
+      margin: 0 auto 30px;
+    }
+
+    h1 {
+      font-family: 'Times New Roman', serif;
+      font-size: 42px;
+      font-weight: 700;
+      text-align: center;
+      color: #673261;
+      margin: 0 0 15px 0;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-family: 'Times New Roman', serif;
+      font-size: 14px;
+      font-weight: 700;
+      font-style: italic;
+      text-align: center;
+      color: #AF88AD;
+      text-transform: lowercase;
+      letter-spacing: 3px;
+      margin: 0 0 40px 0;
+    }
+
+    .instruction-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.8;
+      text-align: center;
+      color: #555;
+      margin: 0 0 40px 0;
+    }
+
+    .question-counter {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      color: #AF88AD;
+      letter-spacing: 2px;
+      margin: 0 0 20px 0;
+      text-transform: uppercase;
+    }
+
+    .question-text {
+      font-family: 'Times New Roman', serif;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      color: #673261;
+      margin: 0 0 40px 0;
+      line-height: 1.4;
+    }
+
+    .form-group {
+      margin: 0 0 25px 0;
+    }
+
+    label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #673261;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 20px;
+      border: 1px solid #E9DDEB;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      color: #2d2d2d;
+      background: #fafafa;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #AF88AD;
+      background: #ffffff;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 18px 40px;
+      background: linear-gradient(135deg, #673261 0%, #AF88AD 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(103, 50, 97, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(103, 50, 97, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .answer-options {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .answer-btn {
+      width: 100%;
+      padding: 20px 25px;
+      background: #fafafa;
+      color: #673261;
+      border: 2px solid #E9DDEB;
+      border-radius: 15px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      line-height: 1.5;
+    }
+
+    .answer-btn:hover {
+      background: #E9DDEB;
+      border-color: #AF88AD;
+      transform: translateX(5px);
+    }
+
+    .answer-label {
+      font-weight: 600;
+      color: #C0A77A;
+      margin-right: 10px;
+    }
+
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 3px solid #E9DDEB;
+      border-top-color: #C0A77A;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 40px auto;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .result-content {
+      text-align: center;
+    }
+
+    .result-title {
+      font-family: 'Times New Roman', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #673261;
+      margin: 0 0 20px 0;
+    }
+
+    .result-description {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: #555;
+      margin: 0 0 30px 0;
+    }
+
+    .recommendations {
+      background: #E9DDEB;
+      border-radius: 15px;
+      padding: 30px;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .rec-title {
+      font-family: 'Times New Roman', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #673261;
+      margin: 0 0 20px 0;
+      text-align: center;
+    }
+
+    .rec-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .rec-list li {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      color: #555;
+      padding: 10px 0;
+      padding-left: 30px;
+      position: relative;
+    }
+
+    .rec-list li:before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #C0A77A;
+      font-weight: 600;
+    }
+
+    .error-message {
+      background: #ffe5e5;
+      color: #c41e3a;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin: 0 0 20px 0;
+      text-align: center;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .logo {
+      width: 150px;
+      height: auto;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #E9DDEB;
+      font-size: 12px;
+      color: #AF88AD;
+    }
+
+    .footer-brand {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 15px;
+      font-size: 10px;
+      color: #AF88AD;
+      letter-spacing: 1px;
+      font-weight: 400;
+    }
+
+    .admin-link {
+      color: #AF88AD;
+      text-decoration: none;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    .admin-link:hover {
+      color: #673261;
+    }
+
+    .password-input {
+      width: 100%;
+      max-width: 300px;
+      margin: 20px auto;
+      display: block;
+    }
+
+    .admin-content {
+      margin-top: 30px;
+    }
+
+    .leads-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .leads-table th {
+      background: #673261;
+      color: white;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .leads-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #E9DDEB;
+    }
+
+    .leads-table tr:hover {
+      background: #f9f9f9;
+    }
+
+    @media (max-width: 768px) {
+      .screen {
+        padding: 40px 25px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .question-text {
+        font-size: 22px;
+      }
+
+      .result-title {
+        font-size: 28px;
+      }
+
+      .logo {
+        width: 120px;
+      }
+
+      .leads-table {
+        font-size: 12px;
+      }
+
+      .leads-table th, .leads-table td {
+        padding: 8px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-container"><!-- Welcome Screen -->
+   <div class="screen active" id="welcome-screen"><img src="https://lh3.googleusercontent.com/d/1ip1FuxI3kEpttHNWo7NRCsIPHDV2xvkq" alt="MagikArt's Logo" class="logo" onerror="this.style.display='none';">
+    <div class="decorative-line"></div>
+    <h1 id="welcome-title">Descubra o Estilo Visual da Sua Marca de Semijoias</h1>
+    <p class="subtitle" id="welcome-subtitle">teste editorial sensorial</p><button class="btn" id="start-btn">Começar</button>
+    <div class="footer-brand">
+     MAGIKART'S | A MAGIA DO DESIGN IMPRESSO COM AMOR ♡
+    </div>
+   </div><!-- Instructions Screen -->
+   <div class="screen" id="instructions-screen">
+    <div class="decorative-line"></div>
+    <h1>Como Funciona</h1>
+    <p class="instruction-text" id="instructions-text">Você responderá 12 perguntas de múltipla escolha sobre sua marca de semijoias. Cada resposta nos ajudará a identificar o estilo visual que mais combina com a essência da sua marca: Minimalista Premium, Romântico &amp; Feminino, Fashion &amp; Sofisticado, ou Moderno &amp; Autoral.</p><button class="btn" id="continue-btn">Continuar</button>
+    <div class="footer-brand">
+     MAGIKART'S | A MAGIA DO DESIGN IMPRESSO COM AMOR ♡
+    </div>
+   </div><!-- Registration Screen -->
+   <div class="screen" id="registration-screen">
+    <div class="decorative-line"></div>
+    <h1>Antes de Começar</h1>
+    <p class="instruction-text">Para receber seu resultado completo, precisamos de algumas informações:</p>
+    <div class="error-message" id="registration-error"></div>
+    <form id="registration-form">
+     <div class="form-group"><label for="name">Nome</label> <input type="text" id="name" required placeholder="Seu nome completo">
+     </div>
+     <div class="form-group"><label for="email">E-mail</label> <input type="email" id="email" required placeholder="seu@email.com">
+     </div>
+     <div class="form-group"><label for="whatsapp">WhatsApp</label> <input type="tel" id="whatsapp" required placeholder="(00) 00000-0000">
+     </div><button type="submit" class="btn" id="submit-registration">Iniciar Teste</button>
+    </form>
+    <div class="footer-brand">
+     MAGIKART'S | A MAGIA DO DESIGN IMPRESSO COM AMOR ♡
+    </div>
+   </div><!-- Question Screens (12 pages) -->
+   <div class="screen" id="question-screen">
+    <div class="decorative-line"></div>
+    <p class="question-counter" id="question-counter">Pergunta 1/12</p>
+    <h2 class="question-text" id="question-text"></h2>
+    <div class="answer-options" id="answer-options"></div>
+    <div class="footer-brand">
+     MAGIKART'S | A MAGIA DO DESIGN IMPRESSO COM AMOR ♡
+    </div>
+   </div><!-- Processing Screen -->
+   <div class="screen" id="processing-screen">
+    <div class="decorative-line"></div>
+    <h1>Analisando Suas Respostas</h1>
+    <p class="instruction-text">Estamos processando suas preferências para revelar o estilo perfeito...</p>
+    <div class="loader"></div>
+    <div class="footer-brand">
+     MAGIKART'S | A MAGIA DO DESIGN IMPRESSO COM AMOR ♡
+    </div>
+   </div><!-- Result Screen -->
+   <div class="screen" id="result-screen"><img src="https://lh3.googleusercontent.com/d/1ip1FuxI3kEpttHNWo7NRCsIPHDV2xvkq" alt="MagikArt's Logo" class="logo" onerror="this.style.display='none';">
+    <div class="decorative-line"></div>
+    <div class="result-content">
+     <h1 class="result-title" id="result-title"></h1>
+     <p class="result-description" id="result-description"></p>
+     <div class="recommendations">
+      <h3 class="rec-title">Recomendações para sua marca</h3>
+      <ul class="rec-list" id="rec-list"></ul>
+     </div><button class="btn" id="next-to-final-btn">Continuar</button>
+    </div>
+    <div class="footer-brand">
+     MAGIKART'S | A MAGIA DO DESIGN IMPRESSO COM AMOR ♡
+    </div>
+   </div><!-- Final Screen -->
+   <div class="screen" id="final-screen"><img src="https://lh3.googleusercontent.com/d/1ip1FuxI3kEpttHNWo7NRCsIPHDV2xvkq" alt="MagikArt's Logo" class="logo" onerror="this.style.display='none';">
+    <div class="decorative-line"></div>
+    <div class="result-content">
+     <h1 style="font-size: 48px;">Sua Marca Tem Uma História</h1>
+     <p class="instruction-text" style="font-size: 20px; font-weight: 500;">e nós podemos te ajudar a contar...</p>
+     <p class="instruction-text">Se quiser transformar esse diagnóstico em impressos intencionais com a personalidade da sua marca ou em uma Identidade Visual que realmente traduza a sua essência elevando sua marca de semijoias e aumentando seu valor percebido, estamos aqui para seguir com você!</p>
+     <div class="contact-info-box">
+      <h3 style="font-family: 'Times New Roman', serif; font-size: 22px; color: #673261; margin: 0 0 20px 0;">📱 Entre em Contato</h3><a href="https://www.instagram.com/magikartsdesign" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: block; margin-bottom: 15px;">
+       <div style="background: #f9f9f9; padding: 20px; border-radius: 15px; border: 2px solid #E9DDEB; transition: all 0.3s ease; cursor: pointer;">
+        <p style="margin: 0 0 10px 0; font-weight: 600; color: #833AB4;">
+         <svg width="20" height="20" viewbox="0 0 24 24" fill="#833AB4" style="vertical-align: middle; margin-right: 8px;" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg> Instagram</p>
+        <p style="margin: 0; font-size: 14px; color: #555;">@magikartsdesign</p>
+       </div></a> <a href="https://bit.ly/atendimentovipmagikarts" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: block; margin-bottom: 20px;">
+       <div style="background: #f9f9f9; padding: 20px; border-radius: 15px; border: 2px solid #E9DDEB; transition: all 0.3s ease; cursor: pointer;">
+        <p style="margin: 0 0 10px 0; font-weight: 600; color: #25D366;">
+         <svg width="20" height="20" viewbox="0 0 24 24" fill="#25D366" style="vertical-align: middle; margin-right: 8px;" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg> WhatsApp</p>
+        <p style="margin: 0; font-size: 14px; color: #555;">bit.ly/atendimentovipmagikarts</p>
+       </div></a>
+     </div><button class="btn" id="finish-btn">Refazer Teste</button>
+    </div>
+    <div class="footer">
+     Made with ❤️ by MagikArt's <a href="#" class="admin-link" id="admin-link">🔒</a>
+    </div>
+   </div><!-- Admin Screen -->
+   <div class="screen" id="admin-screen">
+    <div class="decorative-line"></div>
+    <h1>Área Administrativa</h1>
+    <div class="error-message" id="admin-error"></div><input type="password" id="admin-password" class="password-input" placeholder="Digite a senha"> <button class="btn" id="admin-login-btn">Acessar</button>
+    <div class="admin-content" id="admin-content" style="display: none;">
+     <h2 class="rec-title">Leads Capturados</h2>
+     <table class="leads-table">
+      <thead>
+       <tr>
+        <th>Nome</th>
+        <th>E-mail</th>
+        <th>WhatsApp</th>
+        <th>Resultado</th>
+        <th>Data</th>
+       </tr>
+      </thead>
+      <tbody id="leads-tbody"></tbody>
+     </table>
+    </div>
+    <div class="footer-brand">
+     MAGIKART'S | A MAGIA DO DESIGN IMPRESSO COM AMOR ♡
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      app_title: "Descubra o Estilo Visual da Sua Marca de Semijoias",
+      app_subtitle: "teste editorial sensorial",
+      start_button: "Começar",
+      instructions_text: "Você responderá 12 perguntas de múltipla escolha sobre sua marca de semijoias. Cada resposta nos ajudará a identificar o estilo visual que mais combina com a essência da sua marca.",
+      continue_button: "Continuar"
+    };
+
+    const questions = [
+      {
+        text: "Como você quer que sua cliente se sinta ao ver sua marca?",
+        answers: [
+          { label: "A", text: "Confiante e segura", type: "A" },
+          { label: "B", text: "Acolhida e encantada", type: "B" },
+          { label: "C", text: "Impactada de imediato", type: "C" },
+          { label: "D", text: "Intrigada pela originalidade", type: "D" }
+        ]
+      },
+      {
+        text: "Qual frase combina mais com sua marca?",
+        answers: [
+          { label: "A", text: "Menos é sempre mais.", type: "A" },
+          { label: "B", text: "Os detalhes contam histórias.", type: "B" },
+          { label: "C", text: "Moda é atitude.", type: "C" },
+          { label: "D", text: "O diferente chama atenção.", type: "D" }
+        ]
+      },
+      {
+        text: "Sua paleta ideal teria:",
+        answers: [
+          { label: "A", text: "Neutros e cinzas", type: "A" },
+          { label: "B", text: "Nude/rosé/blush", type: "B" },
+          { label: "C", text: "Preto + dourado", type: "C" },
+          { label: "D", text: "Paletas marcantes e autorais", type: "D" }
+        ]
+      },
+      {
+        text: "Sua cliente ideal é uma mulher que���",
+        answers: [
+          { label: "A", text: "Ama elegância", type: "A" },
+          { label: "B", text: "Valoriza delicadeza", type: "B" },
+          { label: "C", text: "Gosta de impacto", type: "C" },
+          { label: "D", text: "Busca autenticidade", type: "D" }
+        ]
+      },
+      {
+        text: "Quando pensa em impressos você imagina…",
+        answers: [
+          { label: "A", text: "Linhas limpas", type: "A" },
+          { label: "B", text: "Cantos arredondados", type: "B" },
+          { label: "C", text: "Acabamentos premium", type: "C" },
+          { label: "D", text: "Formatos criativos", type: "D" }
+        ]
+      },
+      {
+        text: "Sua marca fala sobre…",
+        answers: [
+          { label: "A", text: "Sofisticação", type: "A" },
+          { label: "B", text: "Cuidado", type: "B" },
+          { label: "C", text: "Atitude", type: "C" },
+          { label: "D", text: "Originalidade", type: "D" }
+        ]
+      },
+      {
+        text: "Como você prefere mostrar suas peças?",
+        answers: [
+          { label: "A", text: "Composição minimalista", type: "A" },
+          { label: "B", text: "Cena feminina suave", type: "B" },
+          { label: "C", text: "Cenário elegante de alto contraste", type: "C" },
+          { label: "D", text: "Composições criativas", type: "D" }
+        ]
+      },
+      {
+        text: "O que mais te atrai em uma identidade visual?",
+        answers: [
+          { label: "A", text: "Organização", type: "A" },
+          { label: "B", text: "Harmonia", type: "B" },
+          { label: "C", text: "Força", type: "C" },
+          { label: "D", text: "Originalidade", type: "D" }
+        ]
+      },
+      {
+        text: "Qual dessas tags te representa mais?",
+        answers: [
+          { label: "A", text: "Retangular clean", type: "A" },
+          { label: "B", text: "Arredondada blush", type: "B" },
+          { label: "C", text: "Preta + dourada", type: "C" },
+          { label: "D", text: "Formatos diferentes, personalizados de forma exclusiva", type: "D" }
+        ]
+      },
+      {
+        text: "Sua comunicação é mais…",
+        answers: [
+          { label: "A", text: "Direta", type: "A" },
+          { label: "B", text: "Sensível", type: "B" },
+          { label: "C", text: "Marcante", type: "C" },
+          { label: "D", text: "Expressiva", type: "D" }
+        ]
+      },
+      {
+        text: "Como você quer ser lembrada pela cliente?",
+        answers: [
+          { label: "A", text: "Premium", type: "A" },
+          { label: "B", text: "Afetuosa", type: "B" },
+          { label: "C", text: "Elegante", type: "C" },
+          { label: "D", text: "Inesquecível", type: "D" }
+        ]
+      },
+      {
+        text: "Se sua marca fosse uma revista:",
+        answers: [
+          { label: "A", text: "Kinfolk", type: "A" },
+          { label: "B", text: "Marie Claire", type: "B" },
+          { label: "C", text: "Vogue", type: "C" },
+          { label: "D", text: "Nylon Magazine", type: "D" }
+        ]
+      }
+    ];
+
+    const results = {
+      A: {
+        title: "Minimalista Premium",
+        description: "Sua marca respira elegância através da simplicidade. Você valoriza o essencial, comunicando sofisticação e profissionalismo através de cada detalhe cuidadosamente selecionado. Sua cliente busca qualidade atemporal e design refinado.",
+        recommendations: [
+          "Tags retangulares com linhas limpas",
+          "Paleta em preto acinzentado e brancos puros",
+          "Muito respiro visual entre elementos",
+          "Tipografia fina e elegante",
+          "Embalagens com acabamento premium",
+          "Fotografia com composição minimalista"
+        ]
+      },
+      B: {
+        title: "Romântico & Feminino",
+        description: "Sua marca é um convite à delicadeza. Você cria experiências afetuosas e acolhedoras, onde cada detalhe conta uma história de cuidado e suavidade. Sua cliente valoriza a conexão emocional e a sensibilidade estética.",
+        recommendations: [
+          "Tags com cantos arredondados",
+          "Paleta em nude, blush e rosé suaves",
+          "Texturas delicadas e orgânicas",
+          "Tipografia com serifas elegantes",
+          "Embalagens com laços e detalhes femininos",
+          "Fotografia com luz natural e composição suave"
+        ]
+      },
+      C: {
+        title: "Fashion & Sofisticado",
+        description: "Sua marca é sinônimo de impacto visual e luxo contemporâneo. Você domina a arte do contraste e da presença marcante, comunicando força estética e atitude. Sua cliente busca se destacar com elegância poderosa.",
+        recommendations: [
+          "Tags em preto com detalhes dourados",
+          "Alto contraste: preto + dourado + branco",
+          "Acabamentos premium e metalizados",
+          "Tipografia bold e impactante",
+          "Embalagens com acabamento especial",
+          "Fotografia editorial de alto contraste"
+        ]
+      },
+      D: {
+        title: "Moderno & Autoral",
+        description: "Sua marca é expressão pura de criatividade e personalidade única. Você quebra padrões com autenticidade, criando experiências visuais memoráveis e inesperadas. Sua cliente busca originalidade e designs que contam histórias diferentes.",
+        recommendations: [
+          "Formatos de tag criativos e incomuns",
+          "Paletas autorais e marcantes",
+          "Composições ousadas e criativas",
+          "Mix de tipografias com personalidade",
+          "Embalagens com conceito diferenciado",
+          "Fotografia conceitual e artística"
+        ]
+      }
+    };
+
+    let currentQuestion = 0;
+    let userAnswers = [];
+    let userData = {};
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    function showQuestion(index) {
+      if (index >= questions.length) {
+        showProcessing();
+        return;
+      }
+
+      const question = questions[index];
+      document.getElementById('question-counter').textContent = `Pergunta ${index + 1}/12`;
+      document.getElementById('question-text').textContent = question.text;
+
+      const optionsContainer = document.getElementById('answer-options');
+      optionsContainer.innerHTML = '';
+
+      question.answers.forEach(answer => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.innerHTML = `<span class="answer-label">${answer.label})</span>${answer.text}`;
+        btn.onclick = () => selectAnswer(answer.type);
+        optionsContainer.appendChild(btn);
+      });
+
+      showScreen('question-screen');
+    }
+
+    function selectAnswer(type) {
+      userAnswers.push(type);
+      currentQuestion++;
+      showQuestion(currentQuestion);
+    }
+
+    function showProcessing() {
+      showScreen('processing-screen');
+      setTimeout(() => {
+        showResult();
+      }, 2000);
+    }
+
+    async function showResult() {
+      const counts = { A: 0, B: 0, C: 0, D: 0 };
+      userAnswers.forEach(answer => counts[answer]++);
+
+      const maxType = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
+      const result = results[maxType];
+
+      document.getElementById('result-title').textContent = result.title;
+      document.getElementById('result-description').textContent = result.description;
+
+      const recList = document.getElementById('rec-list');
+      recList.innerHTML = '';
+      result.recommendations.forEach(rec => {
+        const li = document.createElement('li');
+        li.textContent = rec;
+        recList.appendChild(li);
+      });
+
+      const createResult = await window.dataSdk.create({
+        email: userData.email,
+        whatsapp: userData.whatsapp,
+        answers: userAnswers.join(','),
+        result: maxType,
+        timestamp: new Date().toISOString()
+      });
+
+      if (!createResult.isOk) {
+        console.error('Erro ao salvar resultado');
+      }
+
+      showScreen('result-screen');
+    }
+
+    function resetQuiz() {
+      currentQuestion = 0;
+      userAnswers = [];
+      userData = {};
+      document.getElementById('email').value = '';
+      document.getElementById('whatsapp').value = '';
+      showScreen('welcome-screen');
+    }
+
+    document.getElementById('start-btn').addEventListener('click', () => {
+      showScreen('instructions-screen');
+    });
+
+    document.getElementById('continue-btn').addEventListener('click', () => {
+      showScreen('registration-screen');
+    });
+
+    // Formatação automática do WhatsApp
+    document.getElementById('whatsapp').addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\D/g, '');
+      
+      if (value.length > 11) {
+        value = value.slice(0, 11);
+      }
+      
+      if (value.length > 10) {
+        value = value.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+      } else if (value.length > 6) {
+        value = value.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+      } else if (value.length > 2) {
+        value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+      } else if (value.length > 0) {
+        value = value.replace(/^(\d*)/, '($1');
+      }
+      
+      e.target.value = value;
+    });
+
+    document.getElementById('registration-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+
+      if (!name || !email || !whatsapp) {
+        const errorMsg = document.getElementById('registration-error');
+        errorMsg.textContent = 'Por favor, preencha todos os campos.';
+        errorMsg.classList.add('show');
+        return;
+      }
+
+      userData = { name, email, whatsapp };
+      showQuestion(0);
+    });
+
+    document.getElementById('next-to-final-btn').addEventListener('click', () => {
+      showScreen('final-screen');
+    });
+
+    document.getElementById('finish-btn').addEventListener('click', resetQuiz);
+
+    const dataHandler = {
+      onDataChanged(data) {
+        // Data is stored but not displayed in this quiz format
+      }
+    };
+
+    async function initApp() {
+      const initResult = await window.dataSdk.init(dataHandler);
+      if (!initResult.isOk) {
+        console.error('Erro ao inicializar Data SDK');
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig: defaultConfig,
+          onConfigChange: async (config) => {
+            const titleEl = document.getElementById('welcome-title');
+            const subtitleEl = document.getElementById('welcome-subtitle');
+            const startBtnEl = document.getElementById('start-btn');
+            const instructionsEl = document.getElementById('instructions-text');
+            const continueBtnEl = document.getElementById('continue-btn');
+
+            if (titleEl) titleEl.textContent = config.app_title || defaultConfig.app_title;
+            if (subtitleEl) subtitleEl.textContent = config.app_subtitle || defaultConfig.app_subtitle;
+            if (startBtnEl) startBtnEl.textContent = config.start_button || defaultConfig.start_button;
+            if (instructionsEl) instructionsEl.textContent = config.instructions_text || defaultConfig.instructions_text;
+            if (continueBtnEl) continueBtnEl.textContent = config.continue_button || defaultConfig.continue_button;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["app_title", config.app_title || defaultConfig.app_title],
+            ["app_subtitle", config.app_subtitle || defaultConfig.app_subtitle],
+            ["start_button", config.start_button || defaultConfig.start_button],
+            ["instructions_text", config.instructions_text || defaultConfig.instructions_text],
+            ["continue_button", config.continue_button || defaultConfig.continue_button]
+          ])
+        });
+      }
+    }
+
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a3c093410834298',t:'MTc2NDAyMDEyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
